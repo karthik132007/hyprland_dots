@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+menu=("$HOME/.config/sakura/bin/run" wofi --dmenu --width 380 --height 290 --columns 1 --lines 4 --prompt "Session" --no-custom-entry)
+choice=$(printf '󰌾  Lock\n󰍃  Log out\n󰜉  Restart\n󰐥  Power off\n' | "${menu[@]}") || exit 0
+case "$choice" in
+    *Lock) exec "$HOME/.config/sakura/bin/lock" ;;
+    *'Log out') action=logout ;;
+    *Restart) action=reboot ;;
+    *'Power off') action=poweroff ;;
+    *) exit 0 ;;
+esac
+confirm=$(printf 'Cancel\nConfirm\n' | "${menu[@]}" --height 180 --lines 2 --prompt "Confirm $action") || exit 0
+[[ "$confirm" == Confirm ]] || exit 0
+case "$action" in
+    logout) exec hyprctl dispatch 'hl.dsp.exit()' ;;
+    reboot|poweroff) exec systemctl "$action" ;;
+esac

@@ -1,0 +1,33 @@
+/* Native GTK3 context menus: transparent corners and a frosted ink surface. */
+window.popup, window.popup.background {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+menu, menu.background, menu.context-menu, popover.background {
+    background: rgba(243, 230, 233, 0.80);
+    color: #30212C;
+    border: 1px solid rgba(155, 61, 93, 0.28);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+menu menuitem {
+    min-height: 22px;
+    padding: 6px 12px;
+    margin: 1px 0;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #30212C;
+}
+menu menuitem:hover, menu menuitem:selected {
+    background: rgba(155, 61, 93, 0.20);
+    color: #30212C;
+}
+menu menuitem:disabled { color: #6B4F61; }
+menu separator {
+    min-height: 1px;
+    margin: 5px 10px;
+    background: rgba(155, 61, 93, 0.18);
+}

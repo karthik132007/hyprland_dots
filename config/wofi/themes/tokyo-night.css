@@ -1,0 +1,108 @@
+/* Tokyo Night Storm — damn cool wofi */
+* {
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+    font-size: 14px;
+}
+
+window {
+    margin: 0px;
+    border: 2px solid #7aa2f7;
+    border-radius: 18px;
+    background-color: rgba(26, 27, 38, 0.92);
+    color: #c0caf5;
+}
+
+#outer-box {
+    margin: 0px;
+    padding: 14px;
+    border: none;
+    background-color: transparent;
+}
+
+#inner-box {
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    background-color: transparent;
+}
+
+#scroll {
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    background-color: transparent;
+}
+
+#input {
+    margin: 0px 0px 12px 0px;
+    padding: 12px 16px;
+    border: 1px solid #3b4261;
+    border-radius: 12px;
+    background-color: #1f2335;
+    color: #c0caf5;
+    caret-color: #7dcfff;
+}
+
+#input:focus {
+    border: 1px solid #7aa2f7;
+    box-shadow: 0 0 12px rgba(122, 162, 247, 0.35);
+    outline: none;
+}
+
+#input image {
+    color: #7aa2f7;
+    margin-right: 8px;
+}
+
+#input placeholder {
+    color: #565f89;
+}
+
+#entry {
+    margin: 4px 4px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background-color: transparent;
+    color: #a9b1d6;
+}
+
+#entry:selected {
+    border: 1px solid #7aa2f7;
+    background: linear-gradient(90deg, #7aa2f7 0%, #7dcfff 100%);
+    color: #1a1b26;
+}
+
+#entry:selected #text {
+    color: #1a1b26;
+    font-weight: bold;
+}
+
+#text {
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    background-color: transparent;
+    color: #a9b1d6;
+}
+
+#text:selected {
+    color: #1a1b26;
+}
+
+#img {
+    margin-right: 10px;
+    background-color: transparent;
+    -gtk-icon-transform: scale(1.0);
+}
+
+#img:selected {
+    background-color: transparent;
+}
+
+#expander-box {
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    background-color: transparent;
+}

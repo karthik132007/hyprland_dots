@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# wofi itself handles desktop-entry activation, argument fields and terminal apps.
+exec "$HOME/.config/sakura/bin/run" wofi --show drun "$@"

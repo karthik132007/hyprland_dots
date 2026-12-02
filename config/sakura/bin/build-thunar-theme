@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+base="$HOME/.config/sakura"
+mkdir -p "$base/lib"
+temporary="$base/lib/.libsakura-thunar.$$.so"
+trap 'rm -f -- "$temporary"' EXIT
+cc -shared -fPIC -O2 -Wall -Wextra -Werror \
+    "$base/thunar-theme.c" -o "$temporary" \
+    $(pkg-config --cflags --libs gtk+-3.0)
+chmod 755 "$temporary"
+mv -f -- "$temporary" "$base/lib/libsakura-thunar.so"

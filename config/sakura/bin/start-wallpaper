@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# skwd retains saved selections and owns the wallpaper. Never start a second manager.
+if ! pgrep -xu "$(id -u)" skwd-walld >/dev/null; then
+    exec skwd-walld
+fi

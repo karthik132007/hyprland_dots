@@ -1,0 +1,83 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+  "logo": {
+    "source": "arch_small",
+    "padding": {
+      "right": 2
+    }
+  },
+
+  "display": {
+    "separator": ": ",
+    "brightColor": false,
+    "color": {
+      "keys": "#89b4fa",
+      "title": "#f5c2e7"
+    },
+    "key": {
+      "width": 10,
+      "paddingLeft": 0
+    },
+    "size": {
+      "ndigits": 0,
+      "binaryPrefix": "si",
+      "maxPrefix": "GB",
+      "spaceBeforeUnit": "never"
+    }
+  },
+
+  "modules": [
+    {
+      "type": "title",
+      "format": "{##89b4fa}{user-name}{##f5c2e7}@{##a6e3a1}{host-name}{#}"
+    },
+    {
+      "type": "os",
+      "format": "{##94e2d5}{2}{#}"
+    },
+    {
+      "type": "kernel",
+      "format": "{##89dceb}{1} {release}{#}"
+    },
+    {
+      "type": "uptime",
+      "format": "{##f9e2af}{formatted}{#}"
+    },
+    {
+      "type": "packages",
+      "disabledManagers": [
+        "npm",
+        "cargo",
+        "pip2",
+        "pip3",
+        "gem",
+        "flatpak"
+      ],
+      "format": "{##fab387}{all}{#}"
+    },
+    {
+      "type": "command",
+      "key": "Shell",
+      "text": "echo $SHELL | rev | cut -d/ -f1 | rev",
+      "format": "{##cba6f7}{1}{#}"
+    },
+    {
+      "type": "cpu",
+      "key": "cpu",
+      "temp": false,
+      "format": "{##f38ba8}{name}{#}"
+    },
+    {
+      "type": "disk",
+      "key": "Disk",
+      "folders": "/",
+      "format": "{##fab387}{size-used}{#} {##6c7086}/{#} {##94e2d5}{size-total}{#}"
+    },
+    {
+      "type": "memory",
+      "key": "mem",
+      "format": "{##fab387}{used}{#} {##6c7086}/{#} {##94e2d5}{total}{#}"
+    }
+  ]
+}

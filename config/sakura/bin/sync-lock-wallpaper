@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Use the selected static skwd wallpaper on the next lock, with a safe fallback."""
+from pathlib import Path
+import json, os, subprocess
+
+base = Path.home() / '.config/sakura/wallpapers'
+selected = base / 'sakura-no-ken.png'
+try:
+    state = json.loads(subprocess.check_output(['skwd-helm', 'current', '--json'], timeout=1, stderr=subprocess.DEVNULL))
+    for output in state.get('outputs', []):
+        path = Path(output.get('path') or output.get('current') or '/')
+        if output.get('connected') and output.get('type') == 'static' and path.is_file() and path.suffix.lower() in {'.png', '.jpg', '.jpeg', '.webp'}:
+            selected = path
+            break
+except (OSError, ValueError, subprocess.SubprocessError):
+    pass
+temp = base / ('.lock-wallpaper-' + str(os.getpid()))
+try:
+    temp.symlink_to(selected)
+    temp.replace(base / 'lock-wallpaper.png')
+finally:
+    if temp.is_symlink():
+        temp.unlink()

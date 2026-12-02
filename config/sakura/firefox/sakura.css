@@ -1,0 +1,68 @@
+/* SAKURA NO KEN. Colors come from Firefox's live theme API, not fixed CSS. */
+:root {
+  --tab-min-height: 38px !important;
+  --tab-border-radius: 12px !important;
+  --toolbarbutton-border-radius: 10px !important;
+  --toolbarbutton-inner-padding: 8px !important;
+  --urlbar-icon-border-radius: 8px !important;
+}
+
+#navigator-toolbox, #sidebar-box, #sidebar-main,
+menupopup, panel {
+  font-family: "Maple Mono NF", "Maple Mono", monospace !important;
+  font-size: 12px !important;
+}
+
+#TabsToolbar {
+  padding-inline: 8px !important;
+}
+
+.tabbrowser-tab {
+  padding-inline: 3px !important;
+}
+
+.tab-background {
+  border-radius: 12px !important;
+  margin-block: 4px !important;
+  box-shadow: none !important;
+}
+
+.tab-background[selected] {
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent) !important;
+}
+
+.tab-content {
+  padding-inline: 12px !important;
+}
+
+#nav-bar {
+  padding: 5px 8px 8px !important;
+  box-shadow: none !important;
+}
+
+#urlbar-background, .urlbar-background, #searchbar {
+  border-radius: 14px !important;
+}
+
+#urlbar[focused] #urlbar-background,
+#urlbar[focused] .urlbar-background {
+  box-shadow: 0 0 0 1px var(--toolbarbutton-icon-fill-attention, currentColor) !important;
+}
+
+#urlbar-input, .urlbar-input {
+  font-family: inherit !important;
+}
+
+#PersonalToolbar {
+  padding-inline: 12px !important;
+}
+
+menupopup, panel {
+  --panel-border-radius: 14px !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tab-background {
+    transition: background-color 140ms ease, border-color 140ms ease !important;
+  }
+}

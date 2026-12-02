@@ -1,0 +1,18 @@
+{
+  "name": "SAKURA NO KEN",
+  "background": "#101014",
+  "surface": "#1C1B22",
+  "raised": "#28242D",
+  "border": "#40353F",
+  "sakura": "#F2A7B5",
+  "jade": "#8CCBB5",
+  "jade_surface": "#192A27",
+  "plum_surface": "#2B2230",
+  "warm_surface": "#28221E",
+  "crimson": "#A83246",
+  "gold": "#D5B77A",
+  "text": "#F4EAF0",
+  "muted": "#A99BA5",
+  "green": "#A8B99A",
+  "blue": "#9FAEC3"
+}

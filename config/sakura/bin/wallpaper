@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+case "${1:-picker}" in
+    sanctuary) exec skwd-helm apply "$HOME/.config/sakura/wallpapers/sakura-no-ken.png" ;;
+    picker) exec skwd-wall-v2 ;;
+    *) printf 'Usage: %s [picker|sanctuary]\n' "$0" >&2; exit 2 ;;
+esac

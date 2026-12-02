@@ -1,0 +1,7 @@
+{
+  "name": "caelestiafox",
+  "description": "Sakura desktop moods for the signed CaelestiaFox theme bridge",
+  "path": "@HOME@/.config/sakura/firefox/native_host.py",
+  "type": "stdio",
+  "allowed_extensions": ["caelestiafox@caelestia.org"]
+}

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Reload only after native parsing succeeds. Never exit or restart the compositor.
+set -euo pipefail
+root="$HOME/.config"
+log="$root/sakura/logs/verify-config.log"
+Hyprland --verify-config -c "$root/hypr/hyprland.lua" >"$log" 2>&1
+if ! grep -q '^config ok$' "$log"; then
+    cat "$log" >&2
+    exit 1
+fi
+hyprctl reload
+errors=$(hyprctl configerrors)
+if [[ -n "${errors//[[:space:]]/}" ]]; then
+    printf '%s\n' "$errors" >&2
+    exit 1
+fi
+# Restart the bar in the scoped GTK environment; leave the compositor untouched.
+pkill -TERM -u "$(id -u)" -x waybar || true
+sleep 0.3
+# Let the compositor own the new process, including when this script runs from a tool.
+hyprctl dispatch "hl.dsp.exec_cmd(\"$root/sakura/bin/run waybar > $root/sakura/logs/waybar.log 2>&1\")"
+swaync-client -R
+swaync-client -rs
+printf 'SAKURA NO KEN reloaded.\n'

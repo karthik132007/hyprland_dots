@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+case "${1:-}" in
+    -h|--help|-v|--version) exec /usr/bin/btop "$@" ;;
+esac
+# The GTK/Qt launcher points XDG_CONFIG_HOME at its scoped overlay; Sakura's
+# generated state lives in the canonical tree, outside that overlay.
+config_root="$HOME/.config"
+light_args=()
+custom_config=false
+for arg in "$@"; do
+    case "$arg" in -c|--config|--config=*|-c?*|--themes-dir|--themes-dir=*) custom_config=true ;; esac
+done
+if ! "$custom_config" && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] &&
+    [[ -r "$config_root/sakura/state/terminal-mode" ]] &&
+    [[ "$(<"$config_root/sakura/state/terminal-mode")" == light ]] &&
+    [[ -n "${KITTY_WINDOW_ID:-}" || ! -t 0 || ! -t 1 ]]; then
+    light_args=(--themes-dir "$config_root/sakura/terminal/themes" --config "$config_root/sakura/state/btop-light.conf")
+fi
+# A shell invocation stays in its current terminal, including cached Fish functions.
+if [[ -t 0 && -t 1 ]]; then
+    exec /usr/bin/btop "${light_args[@]}" "$@"
+fi
+# Waybar and the application launcher need a terminal of their own.
+exec kitty --class sakura-btop --title btop \
+    --override 'font_family=JetBrainsMono Nerd Font' \
+    --override 'font_size=12.5' \
+    --override 'bold_font=auto' \
+    --override 'italic_font=auto' \
+    --override 'bold_italic_font=auto' \
+    /usr/bin/btop "${light_args[@]}" "$@"

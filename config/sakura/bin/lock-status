@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+from pathlib import Path
+batteries = sorted(Path('/sys/class/power_supply').glob('BAT*/capacity'))
+if batteries:
+    try:
+        print('BATTERY  ' + batteries[0].read_text().strip() + '%')
+    except OSError:
+        print('SAKURA NO KEN')
+else:
+    print('SAKURA NO KEN')

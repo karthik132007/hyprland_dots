@@ -1,0 +1,10 @@
+Generated using the built-in imagegen tool on 31 October 2026.
+Use case: stylized-concept. Asset: premium landscape Linux desktop wallpaper.
+SAKURA NO KEN: a tranquil cinematic feudal Japanese sanctuary at dusk, dark sumi-e
+ink painting blended with atmospheric matte painting and subtle washi grain.
+Windswept dusty-pink cherry tree on the left, a small solitary samurai with a
+crimson cloak and sheathed katana on a stone path, a distant temple and torii
+over a reflective lake on the right, misty mountain ridges and muted golden sun.
+Broad quiet central charcoal fog for windows and a lock-screen clock.
+Palette: #101014, #1C1B22, #F2A7B5, #A83246, #D5B77A.
+Peaceful, elegant, restrained, painterly; no anime, neon, text, logo, watermark or UI.

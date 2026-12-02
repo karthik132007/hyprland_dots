@@ -1,0 +1,19 @@
+# Generated runtime state — never commit these.
+config/sakura/state/
+config/sakura/logs/
+config/sakura/session/
+config/sakura/runtime/
+config/sakura/previews/
+config/sakura/lib/*.so
+config/sakura/plugins/**/*.so
+
+# Python and editor noise
+__pycache__/
+*.py[cod]
+*.bak
+*.bak-*
+*.disabled
+.DS_Store
+
+# Installer temporary files
+*.sakura-install.*

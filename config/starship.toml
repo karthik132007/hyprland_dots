@@ -1,0 +1,194 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[╭─](bold #bac2de)$directory$git_branch$git_status$python$nodejs$rust$cmd_duration$status
+[╰─](bold #bac2de)$character"""
+
+[directory]
+format = "[$path ]($style)"
+style = "bold #f38ba8" # Red
+
+[git_branch]
+format = "on [$symbol$branch ]($style)"
+style = "bold #f5c2e7" # Pink/Magenta
+symbol = " "
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "bold #f38ba8" # Red
+ahead = "⇡"
+behind = "⇣"
+stashed = ""
+deleted = ""
+renamed = ""
+modified = ""
+staged = ""
+untracked = ""
+
+[character]
+success_symbol = "[❯](bold #89b4fa)" # Blue
+error_symbol = "[❯](bold #f38ba8)"   # Red
+
+[python]
+format = "via [$symbol($version )]($style)"
+style = "bold #f9e2af" # Yellow
+symbol = " "
+
+[nodejs]
+format = "via [$symbol($version )]($style)"
+style = "bold #f9e2af" # Yellow
+symbol = " "
+
+[rust]
+format = "via [$symbol($version )]($style)"
+style = "bold #f9e2af" # Yellow
+symbol = "󱘗 "
+
+[cmd_duration]
+format = "took [$duration]($style) "
+style = "fg:#bac2de"
+
+[status]
+disabled = false
+format = "[$symbol]($style)"
+style = "bold #f38ba8" # Red
+symbol = "✘"
+success_symbol = ""
+
+[aws]
+symbol = " "
+
+[buf]
+symbol = " "
+
+[bun]
+symbol = " "
+
+[c]
+symbol = " "
+
+[cpp]
+symbol = " "
+
+[cmake]
+symbol = " "
+
+[conda]
+symbol = " "
+
+[crystal]
+symbol = " "
+
+[dart]
+symbol = " "
+
+[deno]
+symbol = " "
+
+[docker_context]
+symbol = " "
+
+[elixir]
+symbol = " "
+
+[elm]
+symbol = " "
+
+[fennel]
+symbol = " "
+
+[fortran]
+symbol = " "
+
+[fossil_branch]
+symbol = " "
+
+[gcloud]
+symbol = " "
+
+[golang]
+symbol = " "
+
+[gradle]
+symbol = " "
+
+[guix_shell]
+symbol = " "
+
+[haskell]
+symbol = " "
+
+[haxe]
+symbol = " "
+
+[hg_branch]
+symbol = " "
+
+[hostname]
+ssh_symbol = " "
+
+[java]
+symbol = " "
+
+[julia]
+symbol = " "
+
+[kotlin]
+symbol = " "
+
+[lua]
+symbol = " "
+
+[memory_usage]
+symbol = "󰍛 "
+
+[meson]
+symbol = "󰔷 "
+
+[nim]
+symbol = "󰆥 "
+
+[nix_shell]
+symbol = " "
+
+[ocaml]
+symbol = " "
+
+[os.symbols]
+Arch = " "
+Linux = " "
+Manjaro = " "
+Ubuntu = " "
+
+[package]
+symbol = "󰏗 "
+
+[perl]
+symbol = " "
+
+[php]
+symbol = " "
+
+[pijul_channel]
+symbol = " "
+
+[pixi]
+symbol = "󰏗 "
+
+[rlang]
+symbol = "󰟔 "
+
+[ruby]
+symbol = " "
+
+[scala]
+symbol = " "
+
+[swift]
+symbol = " "
+
+[xmake]
+symbol = " "
+
+[zig]
+symbol = " "

@@ -1,0 +1,16 @@
+QMenu {
+    background-color: rgba(243, 230, 233, 204);
+    color: #30212C;
+    border: 1px solid rgba(155, 61, 93, 72);
+    border-radius: 12px;
+    padding: 6px;
+}
+QMenu::item {
+    padding: 7px 22px 7px 16px;
+    margin: 1px 0;
+    border-radius: 7px;
+    background: transparent;
+}
+QMenu::item:selected { background: rgba(155, 61, 93, 51); color: #30212C; }
+QMenu::item:disabled { color: #6B4F61; }
+QMenu::separator { height: 1px; margin: 5px 10px; background: rgba(155, 61, 93, 46); }

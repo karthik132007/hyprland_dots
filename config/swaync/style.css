@@ -1,0 +1,86 @@
+@import url("/etc/xdg/swaync/style.css");
+:root {
+  --cc-bg: rgba(247, 239, 241, 0.76);
+  --noti-border-color: rgba(155, 61, 93, 0.28);
+  --noti-bg: 237, 218, 228;
+  --noti-bg-alpha: 0.78;
+  --noti-bg-darker: #F7EFF1;
+  --noti-bg-hover: rgba(220, 232, 223, 0.86);
+  --noti-bg-focus: #BFA1AF;
+  --noti-close-bg: #E7D3DD;
+  --noti-close-bg-hover: #A83246;
+  --text-color: #30212C;
+  --text-color-disabled: #6B4F61;
+  --bg-selected: #9B3D5D;
+  --border-radius: 15px;
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+  --notification-icon-size: 42px;
+  --notification-group-icon-size: 24px;
+  --mpris-album-art-icon-size: 64px;
+}
+* { font-family: "Maple Mono NF", "Noto Sans CJK JP"; }
+.control-center {
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(155, 61, 93, 0.30);
+  border-radius: 20px; padding: 20px;
+  background: linear-gradient(145deg, rgba(220, 232, 223, 0.76), rgba(237, 218, 228, 0.76));
+  box-shadow: inset 0 1px 0 rgba(255, 245, 250, 0.14), 0 8px 28px rgba(0, 0, 0, 0.24);
+}
+.widget-label > label { color: #876126; font-size: 10px; letter-spacing: 3px; margin-bottom: 8px; }
+.widget-title { color: #30212C; font-size: 22px; font-weight: 600; margin: 0 0 18px; }
+.widget-title > button { color: #6B4F61; background: rgba(243, 230, 233, 0.56); border-radius: 9px; padding: 6px 12px; font-size: 11px; }
+.widget-title > button:hover { color: #9B3D5D; background: #E7D3DD; }
+.widget-dnd { color: #6B4F61; font-size: 12px; margin-bottom: 16px; }
+switch { background: #BFA1AF; border: none; box-shadow: none; }
+switch:checked { background: #3C6659; }
+switch slider { background: #30212C; }
+.widget-buttons-grid { margin-bottom: 16px; }
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  color: #9B3D5D; background: rgba(243, 230, 233, 0.54);
+  border: 1px solid rgba(155, 61, 93, 0.19); border-radius: 12px;
+  min-height: 44px; font-size: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 245, 250, 0.07);
+}
+.widget-buttons-grid > flowbox > flowboxchild > button:hover { background: #263E34; border-color: #3C6659; }
+.widget-volume, .widget-backlight { background: rgba(243, 230, 233, 0.50); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; color: #876126; }
+scale trough { background: #BFA1AF; min-height: 4px; border-radius: 3px; }
+scale highlight { background: #9B3D5D; border-radius: 3px; }
+scale slider { background: #30212C; min-width: 12px; min-height: 12px; box-shadow: none; }
+.widget-mpris { border-radius: 14px; margin: 8px 0 12px; }
+.notification-row .notification-background { padding: 5px 0; }
+.floating-notifications { backdrop-filter: blur(16px); }
+.notification-row:focus { background: transparent; }
+.notification-row:focus .notification-background .notification { border-color: rgba(155, 61, 93, 0.60); }
+.notification-row .notification-background .notification {
+  backdrop-filter: blur(16px);
+  border-radius: 15px;
+  box-shadow: inset 0 1px 0 rgba(255, 245, 250, 0.12);
+}
+.notification-row .notification-background .notification .notification-default-action { padding: 14px; }
+.notification-row .notification-background .notification.critical { border-color: #A83246; }
+.notification-content .summary { color: #30212C; font-weight: 600; }
+.notification-content .time, .notification-content .body { color: #6B4F61; }
+.notification-action { color: #9B3D5D; background: #E7D3DD; }
+.notification-action:hover { background: #BFA1AF; }
+.notification-group-header { color: #3C6659; font-size: 12px; }
+.notification-group { background: transparent; }
+.notification-group .notification-group-close-all-button { color: #9B3D5D; }
+.blank-window { background: transparent; }
+/* Jade for connectivity and toggles, gold for light, pink for audio and actions. */
+.widget-buttons-grid > flowbox > flowboxchild:nth-child(1) > button,
+.widget-buttons-grid > flowbox > flowboxchild:nth-child(2) > button { color: #3C6659; background: rgba(220, 232, 223, 0.54); }
+.widget-buttons-grid > flowbox > flowboxchild:nth-child(3) > button { color: #876126; background: rgba(239, 225, 208, 0.54); }
+.widget-backlight { background: rgba(239, 225, 208, 0.50); }
+.widget-backlight scale highlight { background: #876126; }
+.widget-volume { background: rgba(237, 218, 228, 0.50); }
+.notification-action { color: #3C6659; background: rgba(220, 232, 223, 0.56); }
+/* Avoid opaque stacks and doubled panel/card tint inside the control center. */
+.notification-group.collapsed .notification-row .notification {
+  background-color: rgba(237, 218, 228, 0.78);
+}
+.control-center .notification-row .notification-background .notification {
+  background: rgba(237, 218, 228, 0.44);
+}
+
+.control-center button { transition: background-color 180ms ease, color 180ms ease; }

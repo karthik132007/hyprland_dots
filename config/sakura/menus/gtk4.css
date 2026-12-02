@@ -1,0 +1,35 @@
+/* GTK4 popovers paint their panel on the contents node, not the outer popup. */
+popover, popover.background {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+popover > contents {
+  backdrop-filter: blur(16px);
+    background: rgba(243, 230, 233, 0.80);
+    color: #30212C;
+    border: 1px solid rgba(155, 61, 93, 0.28);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+popover > arrow {
+    background: rgba(243, 230, 233, 0.80);
+    border-color: rgba(155, 61, 93, 0.28);
+    box-shadow: none;
+}
+popover modelbutton {
+    min-height: 24px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    background: transparent;
+    color: #30212C;
+}
+popover modelbutton:hover, popover modelbutton:selected {
+    background: rgba(155, 61, 93, 0.20);
+}
+popover separator {
+    min-height: 1px;
+    margin: 5px 10px;
+    background: rgba(155, 61, 93, 0.18);
+}

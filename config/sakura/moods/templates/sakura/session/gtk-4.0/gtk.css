@@ -1,0 +1,45 @@
+/* Named colors support GTK4 and libadwaita without flattening widget geometry. */
+window { font-family: "Maple Mono NF", "Noto Sans CJK JP"; }
+@define-color accent_bg_color #F2A7B5;
+@define-color accent_fg_color #101014;
+@define-color accent_color #F2A7B5;
+@define-color window_bg_color #1C1B22;
+@define-color window_fg_color #F4EAF0;
+@define-color view_bg_color #101014;
+@define-color view_fg_color #F4EAF0;
+@define-color headerbar_bg_color #202F2B;
+@define-color headerbar_fg_color #F4EAF0;
+@define-color sidebar_bg_color #192A27;
+@define-color sidebar_fg_color #F4EAF0;
+@define-color card_bg_color #2B2230;
+@define-color card_fg_color #F4EAF0;
+@define-color dialog_bg_color #1C1B22;
+@define-color dialog_fg_color #F4EAF0;
+@define-color popover_bg_color #28242D;
+@define-color popover_fg_color #F4EAF0;
+@define-color destructive_bg_color #A83246;
+@define-color destructive_fg_color #F4EAF0;
+:root {
+  --accent-bg-color: #F2A7B5;
+  --accent-fg-color: #101014;
+  --accent-color: #F2A7B5;
+  --window-bg-color: #1C1B22;
+  --window-fg-color: #F4EAF0;
+  --view-bg-color: #101014;
+  --view-fg-color: #F4EAF0;
+  --headerbar-bg-color: #202F2B;
+  --headerbar-fg-color: #F4EAF0;
+  --sidebar-bg-color: #192A27;
+  --sidebar-fg-color: #F4EAF0;
+  --card-bg-color: #2B2230;
+  --card-fg-color: #F4EAF0;
+  --dialog-bg-color: #1C1B22;
+  --dialog-fg-color: #F4EAF0;
+  --popover-bg-color: #28242D;
+  --popover-fg-color: #F4EAF0;
+}
+switch:checked { background: #8CCBB5; }
+link, button.link { color: #8CCBB5; }
+
+/* SAKURA translucent context menus. */
+@import url("@HOME@/.config/sakura/menus/gtk4.css");

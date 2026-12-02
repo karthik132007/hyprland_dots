@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+base="$HOME/.config/sakura"
+mkdir -p "$base/plugins/qt6/styles"
+"$(pkg-config --variable=libexecdir Qt6Core)/moc" \
+    "$base/menus/qt6-menu-style.cpp" -o "$base/menus/qt6-menu-style.moc"
+temporary="$base/plugins/qt6/styles/.sakura-menu-style.$$.so"
+c++ -std=c++17 -shared -fPIC -O2 -Wall -Wextra -Werror \
+    "$base/menus/qt6-menu-style.cpp" -o "$temporary" \
+    $(pkg-config --cflags --libs Qt6Widgets)
+chmod 755 "$temporary"
+mv -f -- "$temporary" "$base/plugins/qt6/styles/libsakura-menu-style.so"

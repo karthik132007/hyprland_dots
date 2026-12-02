@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Only applications explicitly launched through this wrapper use the GTK/Qt overlay.
+# Every unrelated config entry is a symlink to its original location.
+set -euo pipefail
+base="$HOME/.config/sakura"
+# Build the scoped overlay on first use; it only links back to ~/.config.
+if [[ ! -d "$base/session" ]]; then
+    "$base/bin/build-session" >/dev/null 2>&1 || true
+fi
+if [[ -d "$base/session" ]]; then
+    export XDG_CONFIG_HOME="$base/session"
+fi
+export GTK_THEME=adw-gtk3-dark
+# GTK3 font/icon/cursor settings are otherwise overridden by the desktop portal.
+if [[ -f "$base/lib/libsakura-gtk3.so" ]]; then
+    export GTK_MODULES="$base/lib/libsakura-gtk3.so${GTK_MODULES:+:$GTK_MODULES}"
+fi
+if [[ -f "$base/lib/libsakura-thunar.so" ]]; then
+    export GTK_MODULES="$base/lib/libsakura-thunar.so${GTK_MODULES:+:$GTK_MODULES}"
+fi
+export QT_QPA_PLATFORMTHEME=qt6ct
+if [[ -f "$base/plugins/qt6/styles/libsakura-menu-style.so" ]]; then
+    export QT_PLUGIN_PATH="$base/plugins/qt6${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+fi
+export XCURSOR_THEME=Adwaita
+export SAKURA_NO_KEN=1
+export STARSHIP_CONFIG="$base/starship.toml"
+exec "$@"

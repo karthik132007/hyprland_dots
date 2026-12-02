@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if pgrep -xu "$(id -u)" hyprlock >/dev/null; then exit 0; fi
+# Event-driven update at lock time; no polling process or extra wallpaper daemon.
+"$HOME/.config/sakura/bin/sync-lock-wallpaper" || true
+exec hyprlock

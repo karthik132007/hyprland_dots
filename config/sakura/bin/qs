@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Prefer the bundled Quickshell runtime when the original Sakura tree provides
+# it; otherwise use the system installation.
+base="$HOME/.config/sakura"
+runtime="$base/runtime/arch/usr"
+
+if [[ -x "$runtime/bin/quickshell" ]]; then
+    export LD_LIBRARY_PATH="$runtime/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    export QML_IMPORT_PATH="$runtime/lib/qt6/qml${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
+    export QT_QUICK_CONTROLS_STYLE=Basic
+    export QT_QPA_PLATFORM=wayland
+    exec "$runtime/bin/quickshell" "$@"
+fi
+
+export QT_QUICK_CONTROLS_STYLE=Basic
+export QT_QPA_PLATFORM=wayland
+exec quickshell "$@"

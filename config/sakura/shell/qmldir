@@ -1,0 +1,11 @@
+singleton Theme 1.0 Theme.qml
+SText 1.0 SText.qml
+SButton 1.0 SButton.qml
+SField 1.0 SField.qml
+SCard 1.0 SCard.qml
+SSlider 1.0 SSlider.qml
+Dashboard 1.0 Dashboard.qml
+Overview 1.0 Overview.qml
+Clipboard 1.0 Clipboard.qml
+Moods 1.0 Moods.qml
+Controls 1.0 Controls.qml

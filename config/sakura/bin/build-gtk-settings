@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+base="$HOME/.config/sakura"
+mkdir -p "$base/lib"
+temporary="$base/lib/.libsakura-gtk3.$$.so"
+cc -shared -fPIC -O2 -Wall -Wextra -Werror \
+    "$base/gtk3-settings.c" -o "$temporary" \
+    $(pkg-config --cflags --libs gtk+-3.0)
+chmod 755 "$temporary"
+# Existing GTK applications can keep their loaded library until they are relaunched.
+mv -f -- "$temporary" "$base/lib/libsakura-gtk3.so"

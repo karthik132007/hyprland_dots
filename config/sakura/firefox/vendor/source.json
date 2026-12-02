@@ -1,0 +1,9 @@
+{
+  "name": "CaelestiaFox",
+  "version": "2.0",
+  "publisher": "Soramane",
+  "url": "https://addons.mozilla.org/firefox/downloads/file/4514382/caelestiafox-2.0.xpi",
+  "source": "https://github.com/caelestia-dots/caelestia/tree/main/firefox",
+  "sha256": "3e545665b91e0c86a3e6cd053be412c2a0f936d7524af5d5676ec2fbf6fc5b17",
+  "license": "GPL-3.0-only"
+}

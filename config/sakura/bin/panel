@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import json,subprocess,sys,time
+base=Path.home()/'.config/sakura';qs=str(base/'bin/qs');config=str(base/'shell')
+def ipc(*args):return subprocess.run([qs,'-p',config,'ipc','call','sakura',*map(str,args)],capture_output=True,text=True)
+if ipc('state').returncode:
+    command=str(base/'bin/shell-start')+' >> '+str(base/'logs/shell.log')+' 2>&1'
+    subprocess.run(['hyprctl','dispatch','hl.dsp.exec_cmd('+json.dumps(command)+')'],stdout=subprocess.DEVNULL,check=True)
+    for _ in range(30):
+        if not ipc('state').returncode:break
+        time.sleep(.1)
+name=sys.argv[1] if len(sys.argv)>1 else 'dashboard'
+if name in ['close','state']:
+    result=ipc(name)
+else:
+    try:
+        x=json.loads(subprocess.check_output(['hyprctl','cursorpos','-j'],text=True))['x']
+        monitors=json.loads(subprocess.check_output(['hyprctl','monitors','-j'],text=True))
+        focused=next((m for m in monitors if m.get('focused')),None)
+        if focused:x-=focused.get('x',0)
+    except Exception:x=960
+    result=ipc('toggle',name,x)
+if result.returncode:print(result.stderr.strip(),file=sys.stderr)
+elif name=='state':print(result.stdout.strip())
+raise SystemExit(result.returncode)

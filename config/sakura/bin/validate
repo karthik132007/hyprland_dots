@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$HOME/.config"
+Hyprland --verify-config -c "$root/hypr/hyprland.lua"
+for file in "$root/hypr/"*.lua; do luac -p "$file"; done
+python3 "$root/sakura/validate.py"
+fish --no-execute "$root/fish/config.fish"
+fish --no-execute "$root/sakura/fish.fish"
+for file in "$root/sakura/bin/"*; do
+    [[ -f "$file" ]] || continue
+    if head -1 "$file" | grep -q bash; then bash -n "$file"; fi
+done
+TERM=xterm-256color STARSHIP_CACHE=/tmp/sakura-starship-cache STARSHIP_CONFIG="$root/sakura/starship.toml" starship prompt --path "$root" >/dev/null
+printf 'All static checks passed. Use logs and the live session to assess runtime behavior.\n'

@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Build the scoped XDG_CONFIG_HOME overlay used by sakura/bin/run.
+# Every unrelated entry is a symlink back to the real ~/.config so applications
+# see their normal settings; only GTK/Qt theme files are owned by Sakura.
+set -euo pipefail
+base="$HOME/.config/sakura"
+config="$HOME/.config"
+session="$base/session"
+
+mkdir -p "$session/gtk-3.0" "$session/gtk-4.0" "$session/qt5ct" "$session/qt6ct" "$base/state"
+
+# Link every top-level ~/.config entry except the Sakura tree itself.
+shopt -s nullglob dotglob
+for entry in "$config"/*; do
+    name=${entry##*/}
+    [[ "$name" == "sakura" ]] && continue
+    [[ -e "$session/$name" || -L "$session/$name" ]] && continue
+    ln -s "$entry" "$session/$name"
+done
+
+# Scoped GTK stylesheets start from the Blossom Dawn template; the mood
+# selector rewrites them afterwards.
+for version in 3.0 4.0; do
+    source="$base/moods/templates/sakura/session/gtk-$version/gtk.css"
+    [[ -f "$source" ]] || continue
+    sed "s|@HOME@|$HOME|g" "$source" >"$session/gtk-$version/gtk.css"
+done
+
+# Qt palette/style locations.
+for name in qt5ct qt6ct; do
+    source="$base/session-template/$name/$name.conf"
+    [[ -f "$source" ]] || continue
+    sed "s|@HOME@|$HOME|g" "$source" >"$session/$name/$name.conf"
+done
+
+# Seed the mood settings once; never overwrite a chosen mood or city.
+if [[ ! -f "$base/state/settings.json" && -f "$base/defaults/settings.json" ]]; then
+    cp "$base/defaults/settings.json" "$base/state/settings.json"
+fi
+
+printf 'Sakura session overlay ready: %s\n' "$session"

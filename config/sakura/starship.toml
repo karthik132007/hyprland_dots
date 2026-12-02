@@ -1,0 +1,52 @@
+add_newline = true
+command_timeout = 800
+format = """
+[╭─ ](fg:#40353F)$directory$git_branch$git_status$python$nodejs$rust$cmd_duration$status
+[╰─ ](fg:#40353F)$character"""
+
+[directory]
+style = "bold fg:#F2A7B5"
+format = "[$path]($style)[$read_only]($read_only_style) "
+truncation_length = 3
+truncate_to_repo = true
+read_only = " 󰌾"
+read_only_style = "fg:#D5B77A"
+
+[git_branch]
+symbol = " "
+style = "fg:#D5B77A"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "fg:#A99BA5"
+format = "([$all_status$ahead_behind]($style) )"
+
+[character]
+success_symbol = "[❯](bold fg:#F2A7B5)"
+error_symbol = "[❯](bold fg:#E27D8E)"
+vimcmd_symbol = "[❮](bold fg:#D5B77A)"
+
+[python]
+symbol = " "
+style = "fg:#8CCBB5"
+format = "[$symbol$virtualenv($version) ]($style)"
+
+[nodejs]
+symbol = " "
+style = "fg:#8CCBB5"
+format = "[$symbol$version ]($style)"
+
+[rust]
+symbol = "󱘗 "
+style = "fg:#D5B77A"
+format = "[$symbol$version ]($style)"
+
+[cmd_duration]
+min_time = 2000
+style = "fg:#A99BA5"
+format = "[$duration ]($style)"
+
+[status]
+disabled = false
+style = "fg:#E27D8E"
+format = "[exit $status]($style)"

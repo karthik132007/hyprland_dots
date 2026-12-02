@@ -1,0 +1,96 @@
+/* Process-local Thunar colors. All surfaces retain their original opaque alpha;
+ * Hyprland alone owns the existing Thunar blur and opacity. */
+@import url("@HOME@/.config/sakura/menus/gtk3.css");
+
+.thunar, .thunar.background {
+  background-color: #1C1B22;
+  color: #F4EAF0;
+}
+.thunar menubar, .thunar toolbar, .thunar .toolbar,
+.thunar statusbar, .thunar paned > separator {
+  background-color: #1C1B22;
+  background-image: none;
+  color: #F4EAF0;
+  border-color: #40353F;
+}
+.thunar menubar label, .thunar toolbar label, .thunar statusbar label {
+  color: #F4EAF0;
+}
+.thunar .view, .thunar .standard-view,
+.thunar .standard-view .view {
+  background-color: #101014;
+  background-image: none;
+  color: #F4EAF0;
+}
+.thunar .sidebar, .thunar .sidebar .view,
+.thunar .sidebar.view, .thunar .shortcuts-pane .view {
+  background-color: #192A27;
+  background-image: none;
+  color: #F4EAF0;
+}
+.thunar entry, .thunar entry:focus, .thunar .location-toolbar entry {
+  background-color: #28242D;
+  background-image: none;
+  color: #F4EAF0;
+  border-color: #40353F;
+  caret-color: #F2A7B5;
+}
+.thunar button, .thunar notebook > header {
+  background-color: #1C1B22;
+  background-image: none;
+  color: #F4EAF0;
+  border-color: #40353F;
+}
+.thunar button:hover {
+  background-color: #28242D;
+  color: #F4EAF0;
+}
+.thunar .view:selected, .thunar .view:selected:focus,
+.thunar .sidebar .view:selected, .thunar button:checked,
+.thunar notebook > header tab:checked {
+  background-color: #F2A7B5;
+  color: #101014;
+}
+.thunar entry selection {
+  background-color: #F2A7B5;
+  color: #101014;
+}
+.thunar :disabled { color: #A99BA5; }
+.thunar progressbar progress, .thunar scale highlight {
+  background-color: #8CCBB5;
+}
+
+/* Flat navigation icons; the location entry keeps its separate field styling. */
+.thunar toolbar button, .thunar .toolbar button {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  outline-style: none;
+}
+.thunar toolbar button:hover, .thunar .toolbar button:hover,
+.thunar toolbar button:focus, .thunar .toolbar button:focus {
+  background-color: #28242D;
+  border: none;
+  box-shadow: none;
+}
+.thunar toolbar button:checked, .thunar .toolbar button:checked {
+  background-color: #F2A7B5;
+  color: #101014;
+  border: none;
+  box-shadow: none;
+}
+
+/* Inset the sidebar so all four rounded corners remain visible. */
+.thunar .sidebar {
+  margin: 6px;
+  border-radius: 14px;
+  border: none;
+  box-shadow: none;
+}
+.thunar .sidebar .view, .thunar .sidebar.view,
+.thunar .shortcuts-pane .view {
+  border-radius: 14px;
+  border: none;
+  box-shadow: none;
+}

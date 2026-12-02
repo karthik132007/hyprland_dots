@@ -1,0 +1,54 @@
+[font]
+size = 12
+
+[window]
+opacity = 0.86
+#decorations = "Transparent"
+
+[font.normal]
+family = "Maple Mono NF"
+style = "Regular"
+
+[font.bold]
+family = "Maple Mono NF"
+style = "Bold"
+
+[font.italic]
+family = "Maple Mono NF"
+style = "Italic"
+
+[font.bold_italic]
+family = "Maple Mono NF"
+style = "Bold Italic"
+
+[colors.primary]
+background = "#F7EFF1"
+foreground = "#30212C"
+
+[colors.cursor]
+text = "#F7EFF1"
+cursor = "#9B3D5D"
+
+[colors.selection]
+text = "#F7EFF1"
+background = "#9B3D5D"
+
+[colors.normal]
+black = "#F3E6E9"
+red = "#8D2B3C"
+green = "#3C6659"
+yellow = "#876126"
+blue = "#475871"
+magenta = "#9B3D5D"
+cyan = "#388069"
+white = "#685060"
+
+[colors.bright]
+black = "#6B4F61"
+red = "#932437"
+green = "#358264"
+yellow = "#956F23"
+blue = "#3F5979"
+magenta = "#9D1B35"
+cyan = "#318769"
+white = "#30212C"

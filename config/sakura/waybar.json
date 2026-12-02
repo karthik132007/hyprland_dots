@@ -1,0 +1,220 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 44,
+  "spacing": 4,
+  "margin-top": 7,
+  "margin-left": 14,
+  "margin-right": 14,
+  "margin-bottom": 0,
+  "modules-left": [
+    "custom/launcher",
+    "hyprland/workspaces",
+    "cpu",
+    "memory",
+    "temperature",
+    "disk"
+  ],
+  "modules-center": [
+    "clock#date",
+    "clock#time"
+  ],
+  "modules-right": [
+    "tray",
+    "backlight",
+    "bluetooth",
+    "network",
+    "pulseaudio",
+    "battery",
+    "custom/notification",
+    "custom/power"
+  ],
+  "custom/launcher": {
+    "format": "桜",
+    "on-click": "@HOME@/.config/sakura/bin/panel dashboard",
+    "tooltip-format": "Sanctuary · right-click for applications",
+    "on-click-right": "@HOME@/.config/sakura/bin/launch"
+  },
+  "hyprland/workspaces": {
+    "disable-scroll": false,
+    "all-outputs": false,
+    "show-empty": false,
+    "sort-by-number": true,
+    "format": "{name}",
+    "on-click": "hyprctl dispatch 'hl.dsp.focus({workspace=\"{name}\"})'",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e-1\"})'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e+1\"})'",
+    "tooltip": true,
+    "on-click-right": "@HOME@/.config/sakura/bin/panel overview"
+  },
+  "cpu": {
+    "interval": 3,
+    "format": " {usage:>3}%",
+    "states": {
+      "warning": 60,
+      "critical": 80
+    },
+    "on-click": "@HOME@/.config/sakura/bin/btop"
+  },
+  "memory": {
+    "interval": 5,
+    "format": " {percentage:>3}%",
+    "states": {
+      "warning": 60,
+      "critical": 80
+    },
+    "tooltip-format": "{used:0.1f}G / {total:0.1f}G",
+    "on-click": "@HOME@/.config/sakura/bin/btop"
+  },
+  "temperature": {
+    "interval": 5,
+    "format": " {temperatureC}°",
+    "thermal-zone": 0,
+    "critical-threshold": 80,
+    "on-click": "@HOME@/.config/sakura/bin/btop"
+  },
+  "disk": {
+    "interval": 60,
+    "format": " {percentage_used:>3}%",
+    "path": "/",
+    "tooltip-format": "{used} / {total} used",
+    "states": {
+      "warning": 75,
+      "critical": 90
+    },
+    "on-click": "@HOME@/.config/sakura/bin/btop"
+  },
+  "backlight": {
+    "device": "amdgpu_bl1",
+    "format": "{icon} {percent:>3}%",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "on-scroll-up": "@HOME@/.config/sakura/bin/control brightness up",
+    "on-scroll-down": "@HOME@/.config/sakura/bin/control brightness down",
+    "tooltip": false,
+    "on-click": "@HOME@/.config/sakura/bin/panel brightness"
+  },
+  "network": {
+    "interval": 5,
+    "format-wifi": "󰖩 {signalStrength:>3}%",
+    "format-ethernet": "󰈁  LAN",
+    "format-disconnected": "󰤭  off",
+    "format-disabled": "󰤭  off",
+    "tooltip-format-wifi": "{ifname}\n{ipaddr}/{cidr}\n{essid} ({signalStrength}%)",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "@HOME@/.config/sakura/bin/panel network",
+    "align": 0.5,
+    "on-click-right": "@HOME@/.config/sakura/bin/run nm-connection-editor"
+  },
+  "bluetooth": {
+    "format": "",
+    "format-connected": " {num_connections}",
+    "format-disabled": "󰂲",
+    "tooltip-format": "{controller_alias}\t{controller_address}",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+    "on-click": "@HOME@/.config/sakura/bin/panel bluetooth",
+    "tooltip": true,
+    "on-click-right": "@HOME@/.config/sakura/bin/run blueman-manager"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume:>3}%",
+    "format-muted": "󰝟 mute",
+    "format-icons": {
+      "default": [
+        "󰕿",
+        "󰖀",
+        "󰕾"
+      ]
+    },
+    "on-click": "@HOME@/.config/sakura/bin/panel audio",
+    "on-click-right": "@HOME@/.config/sakura/bin/control volume mute",
+    "scroll-step": 5,
+    "tooltip": false,
+    "align": 0.5,
+    "on-scroll-up": "@HOME@/.config/sakura/bin/control volume up",
+    "on-scroll-down": "@HOME@/.config/sakura/bin/control volume down"
+  },
+  "battery": {
+    "interval": 30,
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity:>3}%",
+    "format-icons": [
+      "󰂃",
+      "󰁺",
+      "󰁻",
+      "󰁼",
+      "󰁽",
+      "󰁾",
+      "󰁿",
+      "󰂀",
+      "󰂁",
+      "󰂂",
+      "󰁹"
+    ],
+    "format-charging": "󰂄 {capacity:>3}%",
+    "format-plugged": "󰂅 {capacity:>3}%",
+    "tooltip-format": "{timeTo}\n{power:.1f}W",
+    "align": 0.5,
+    "on-click": "@HOME@/.config/sakura/bin/panel brightness"
+  },
+  "tray": {
+    "spacing": 8,
+    "show-passive-items": true,
+    "icon-size": 16
+  },
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "none": "󰂜",
+      "notification": "󱅫",
+      "dnd-none": "󰂛",
+      "dnd-notification": "󱅫"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+  "custom/power": {
+    "format": "󰌾",
+    "tooltip-format": "Lock · right-click for session actions",
+    "on-click": "@HOME@/.config/sakura/bin/lock",
+    "on-click-right": "@HOME@/.config/sakura/bin/session-menu"
+  },
+  "reload_style_on_change": true,
+  "clock#date": {
+    "interval": 30,
+    "format": "{:%a %d %b}",
+    "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>",
+    "on-click": "@HOME@/.config/sakura/bin/panel dashboard",
+    "on-click-right": "@HOME@/.config/sakura/bin/panel moods"
+  },
+  "clock#time": {
+    "interval": 5,
+    "format": "{:%H:%M}",
+    "format-alt": "{:%H:%M:%S}",
+    "tooltip-format": "{:%A, %d %B %Y}"
+  },
+  "custom/wallpaper": {
+    "format": "󰸉",
+    "tooltip-format": "Wallpaper gallery · right-click to return to the sanctuary",
+    "on-click": "@HOME@/.config/sakura/bin/wallpaper",
+    "on-click-right": "@HOME@/.config/sakura/bin/wallpaper sanctuary"
+  }
+}

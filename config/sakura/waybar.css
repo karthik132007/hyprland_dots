@@ -1,0 +1,103 @@
+/* Consistent Maple Mono metrics and 4px module spacing. */
+@define-color ink #F7EFF1;
+@define-color text #30212C;
+@define-color muted #6B4F61;
+@define-color sakura #9B3D5D;
+@define-color gold #876126;
+@define-color jade #3C6659;
+* {
+  font-family: "Maple Mono NF", "Noto Sans CJK JP";
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+window#waybar { background: transparent; color: @text; }
+.modules-left, .modules-center, .modules-right {
+  min-height: 34px;
+  padding: 0 6px;
+  margin: 2px 0 4px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.modules-left { background: rgba(237, 218, 228, 0.88); }
+.modules-center { background: rgba(239, 225, 208, 0.88); }
+.modules-right { background: rgba(220, 232, 223, 0.88); }
+#custom-launcher, #custom-tools, #custom-wallpaper, #custom-notification, #custom-power {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  margin: 3px 0;
+  border-radius: 7px;
+  font-size: 14px;
+}
+#custom-launcher { color: @sakura; font-size: 16px; }
+#custom-tools { color: @jade; }
+#custom-wallpaper { color: @gold; }
+#custom-notification, #custom-power { color: @sakura; }
+#workspaces button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  margin: 3px 2px;
+  color: @muted;
+  border-radius: 7px;
+}
+#workspaces button.active { background: @sakura; color: @ink; font-weight: 600; }
+#workspaces button.visible:not(.active) { color: @gold; background: rgba(135, 97, 38, 0.10); }
+#workspaces button.urgent { color: @text; background: #A83246; }
+#workspaces button:hover { background: rgba(155, 61, 93, 0.15); color: @text; }
+#workspaces button.active:hover { background: #9D1B35; color: @ink; }
+#clock.date, #clock.time {
+  min-height: 28px;
+  padding: 0 8px;
+  margin: 3px 0;
+  font-size: 13px;
+}
+#clock.date { color: @gold; }
+#clock.time { color: @jade; border-left: 1px solid rgba(135, 97, 38, 0.22); }
+#network, #pulseaudio, #battery {
+  min-width: 64px;
+  min-height: 28px;
+  padding: 0 8px;
+  margin: 3px 0;
+  border-radius: 7px;
+}
+#network { color: @jade; }
+#pulseaudio { color: #3C6659; }
+#battery { color: @gold; }
+#battery.charging, #battery.plugged { color: @jade; }
+#network.disconnected, #battery.warning:not(.charging) { color: @gold; }
+#battery.critical:not(.charging) { background: #A83246; color: @text; }
+#pulseaudio.muted, #bluetooth.disabled,
+#custom-notification.dnd-none, #custom-notification.dnd-notification { color: @muted; }
+#cpu, #memory, #temperature, #disk, #backlight, #bluetooth, #tray {
+  min-height: 28px;
+  padding: 0 8px;
+  margin: 3px 0;
+  border-radius: 7px;
+  font-size: 13px;
+  color: @muted;
+}
+#backlight { color: @gold; }
+#bluetooth, #memory { color: @jade; }
+#temperature.critical { color: #932437; }
+#custom-launcher:hover, #custom-wallpaper:hover, #custom-notification:hover, #custom-power:hover {
+  background: rgba(155, 61, 93, 0.12);
+}
+#custom-tools:hover, #network:hover, #pulseaudio:hover { background: rgba(60, 102, 89, 0.12); }
+tooltip, menu { background: rgba(243, 230, 233, 0.80); color: @text; border: 1px solid rgba(155, 61, 93, 0.28); border-radius: 10px; }
+tooltip label { padding: 7px 10px; }
+menu { padding: 6px; }
+menuitem { padding: 7px 12px; border-radius: 6px; }
+menuitem:hover { background: #BFA1AF; }
+
+/* SAKURA translucent context menus. */
+@import url("@HOME@/.config/sakura/menus/gtk3.css");
+
+/* Shared motion for shell interactions. */
+#workspaces button, #custom-launcher, #network, #bluetooth, #pulseaudio { transition: background-color 180ms ease, color 180ms ease; }

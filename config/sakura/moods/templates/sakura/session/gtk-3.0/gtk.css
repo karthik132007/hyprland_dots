@@ -1,0 +1,27 @@
+/* Scoped to applications started through sakura/bin/run. */
+@define-color theme_bg_color #1C1B22;
+@define-color theme_fg_color #F4EAF0;
+@define-color theme_base_color #101014;
+@define-color theme_text_color #F4EAF0;
+@define-color theme_selected_bg_color #F2A7B5;
+@define-color theme_selected_fg_color #101014;
+@define-color borders #40353F;
+@define-color accent_bg_color #F2A7B5;
+@define-color accent_fg_color #101014;
+@define-color accent_color #F2A7B5;
+window.background, .background { background-color: #1C1B22; color: #F4EAF0; }
+headerbar { background: #202F2B; color: #F4EAF0; box-shadow: inset 0 -1px #3E514A; }
+.view, textview text, entry { background-color: #101014; color: #F4EAF0; }
+button, entry { border-radius: 9px; }
+button.suggested-action { background: #F2A7B5; color: #101014; }
+switch:checked { background: #8CCBB5; color: #101014; }
+selection, row:selected { background-color: #F2A7B5; color: #101014; }
+tooltip { background: #1C1B22; color: #F4EAF0; border: 1px solid #40353F; border-radius: 10px; }
+.sidebar, placessidebar { background-color: #192A27; }
+row:hover { background-color: rgba(140, 203, 181, 0.10); }
+row:selected:hover { background-color: #F2A7B5; color: #101014; }
+progressbar progress { background-color: #8CCBB5; }
+link, button.link { color: #8CCBB5; }
+
+/* SAKURA translucent context menus. */
+@import url("@HOME@/.config/sakura/menus/gtk3.css");

@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import json,re,subprocess,sys
+base=Path.home()/'.config/sakura'
+args=sys.argv[1:];kind=args[0] if args else ''
+if kind not in ['volume','mic','brightness']:raise SystemExit('Usage: control volume|mic|brightness up|down|mute|show')
+action=args[1] if len(args)>1 else 'show'
+if action not in ['up','down','mute','show']:raise SystemExit('Invalid control action')
+def run(cmd):return subprocess.check_output(cmd,text=True)
+if kind=='brightness':
+    if action in ['up','down']:run(['brightnessctl','-e4','-n2','set','5%+' if action=='up' else '5%-'])
+    value=int(run(['brightnessctl','-m']).split(',')[3].rstrip('%'));muted=False
+else:
+    target='@DEFAULT_AUDIO_SOURCE@' if kind=='mic' else '@DEFAULT_AUDIO_SINK@'
+    if action=='mute':run(['wpctl','set-mute',target,'toggle'])
+    elif action in ['up','down']:run(['wpctl','set-volume','-l','1',target,'5%+' if action=='up' else '5%-'])
+    data=run(['wpctl','get-volume',target]);value=round(float(re.search(r'Volume:\s*([\d.]+)',data)[1])*100);muted='MUTED' in data
+qs=[str(base/'bin/qs'),'-p',str(base/'shell'),'ipc','call','sakura','osd',kind,str(value),str(muted).lower()]
+result=subprocess.run(qs,capture_output=True,text=True)
+if result.returncode:
+    command=str(base/'bin/shell-start')+' >> '+str(base/'logs/shell.log')+' 2>&1'
+    subprocess.run(['hyprctl','dispatch','hl.dsp.exec_cmd('+json.dumps(command)+')'],stdout=subprocess.DEVNULL)
+
+    import time
+    for _ in range(20):
+        time.sleep(.1)
+        if subprocess.run(qs,capture_output=True).returncode==0:break
