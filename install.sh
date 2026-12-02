@@ -81,6 +81,9 @@ install_tree() {
 }
 
 install_tree "$SRC/sakura" "$CONFIG_DST/sakura"
+if [[ -d "$REPO_DIR/wallpapers" ]]; then
+    install_tree "$REPO_DIR/wallpapers" "$CONFIG_DST/sakura/wallpapers/gallery"
+fi
 for name in hypr waybar wofi swaync kitty alacritty btop fastfetch fish fontconfig; do
     [[ -d "$SRC/$name" ]] && install_tree "$SRC/$name" "$CONFIG_DST/$name"
 done

@@ -3,13 +3,13 @@
 Ink-black glass, dusty sakura pink, jade, muted gold and warm readable text —
 the complete Hyprland desktop theme for this machine, kept in one repository.
 
-![Jade Dusk](docs/previews/jade-dusk.jpg)
+![Blossom Dawn desktop](docs/previews/image.png)
 
-| Blossom Dawn (dashboard) | Ink Night |
+| Wofi launcher | Desktop moods |
 | --- | --- |
-| ![Dashboard](docs/previews/dashboard.jpg) | ![Ink Night](docs/previews/ink-night.jpg) |
-| **Wofi launcher** | **SwayNC notifications** |
-| ![Wofi](docs/previews/launcher.jpg) | ![Notifications](docs/previews/notifications.jpg) |
+| ![Wofi launcher](docs/previews/wofi.png) | ![Mood selector](docs/previews/moods.png) |
+| **SwayNC notifications** | **Ink Night** |
+| ![SwayNC notification centre](docs/previews/swaync.png) | ![Ink Night](docs/previews/ink-night.jpg) |
 
 ## What is in the box
 
@@ -25,9 +25,10 @@ the complete Hyprland desktop theme for this machine, kept in one repository.
 | `config/fontconfig/` | Maple Mono NF as the user-wide default family |
 | `config/sakura/` | The theme engine: palette, mood renderer, Quickshell panels, scripts, menus, wallpapers, Firefox adapter, docs |
 | `config/mozilla/` | Firefox native-messaging manifest and profile fragments |
+| `wallpapers/` | Curated wallpaper gallery matching the Sakura palette |
 | `docs/previews/` | Screenshots of the live theme |
 
-Everything is text except the wallpaper, the screenshots and the signed
+Everything is text except the wallpapers, the screenshots and the signed
 CaelestiaFox `.xpi`. Machine-specific paths are stored as `@HOME@`; the
 installer replaces them with your real `$HOME`.
 
@@ -125,6 +126,35 @@ python3 ~/.config/sakura/moods/mood.py apply blossom-dawn
 python3 ~/.config/sakura/moods/mood.py apply ink-night
 ```
 
+## Wallpapers
+
+![Sakura wallpaper gallery](docs/previews/wallpapers.jpg)
+
+`wallpapers/` holds the matching artwork gallery:
+
+| File | Look |
+| --- | --- |
+| `Serene Samurai Beneath the Crimson Sun.png` | bright red-sun samurai used in the current screenshots |
+| `wallpaper.png` | red-and-white samurai with a white tiger |
+| `9983698.jpg` | pink temple citadel above a waterfall (4K) |
+| `wallhaven-yqg6r7_1920x1080.png` | cherry-blossom railway in daylight |
+| `wallhaven-vpz2kp_2100x1312.png` | jade canal village at dusk |
+| `wallhaven-3q2rqd_1920x1080.png` | indigo night field under a burning horizon |
+
+The original generated theme wallpaper lives at
+`config/sakura/wallpapers/sakura-no-ken.png`; the installer also copies the
+gallery to `~/.config/sakura/wallpapers/gallery/`. Apply any gallery image with
+**Super + W** (the skwd picker), or copy the folder into the wallpaper library
+first:
+
+```bash
+mkdir -p ~/Pictures/Wallpapers
+cp wallpapers/* ~/Pictures/Wallpapers/
+```
+
+hyprlock follows the selected static wallpaper through
+`sakura/bin/sync-lock-wallpaper`. Mood changes never replace your wallpaper.
+
 ## Key bindings
 
 | Keys | Action |
@@ -188,5 +218,6 @@ is the archive; the installer is the path back out.
   that make the desktop work.
 
 Personal dotfiles are archived as-is; third-party files keep their upstream
-licences. The wallpaper in `config/sakura/wallpapers/` was generated for this
-theme; its prompt is stored next to it.
+licences. The generated theme wallpaper lives in
+`config/sakura/wallpapers/` with its prompt; the `wallpapers/` gallery is the
+curated artwork collection used with this theme.
